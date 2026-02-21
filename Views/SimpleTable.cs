@@ -14,14 +14,15 @@ namespace Uji_Komponen_WinForm.Views
 {
     public partial class SimpleTable : UserControl
     {
-        private dynamic ds;
+        private dynamic ds = null;
         private bool isReady = false;
         public object DataSource
         {
             get { return ds; }
             set
             {
-                if (!(value is IList)) throw new ArgumentException("DataSource should be IEnumerable");
+                if (value == null) return;
+                if (!(value is IList)) throw new ArgumentException("DataSource should be IList");
                 ds = value;
                 updateView();
             }
